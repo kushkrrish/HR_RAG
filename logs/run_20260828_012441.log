@@ -1,0 +1,47 @@
+2026-08-28 01:24:44,371 | INFO | __main__ | === CLI run started ===
+2026-08-28 01:24:44,372 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-08-28 01:24:44,373 | INFO | hr_assistant.pipeline | Vector store already exists on disk, reusing it
+2026-08-28 01:24:44,374 | INFO | hr_assistant.vector_store | Loading FAISS index from 'data\faiss_index'
+2026-08-28 01:24:44,374 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-08-28 01:24:44,595 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-08-28 01:24:44,596 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-08-28 01:24:44,596 | INFO | faiss.loader | Loading faiss.
+2026-08-28 01:24:45,292 | INFO | faiss.loader | Successfully loaded faiss.
+2026-08-28 01:24:45,370 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-08-28 01:24:45,374 | INFO | hr_assistant.llm | Initializing LLM 'openai/gpt-oss-20b'
+2026-08-28 01:24:45,442 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-08-28 01:24:45,506 | INFO | hr_assistant.agent | HR agent ready
+2026-08-28 01:24:45,507 | INFO | hr_assistant.pipeline | User question: How many paid annual leave days do I get?
+2026-08-28 01:24:46,172 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:46,684 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:46,703 | INFO | hr_assistant.tools | search_hr_policy called with query: How many paid annual leave days do I get?
+2026-08-28 01:24:48,650 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-08-28 01:24:49,141 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:49,149 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **20 days of paid annual leave per calendar year** as a full‑time employee.
+2026-08-28 01:24:49,550 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:49,553 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-08-28 01:24:49,962 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:50,383 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:50,390 | INFO | hr_assistant.tools | search_hr_policy called with query: notice period during probation
+2026-08-28 01:24:50,959 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-08-28 01:24:51,392 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:51,396 | INFO | hr_assistant.pipeline | Final answer: During the probation period, the notice period is **15 days**.
+2026-08-28 01:24:51,802 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:51,807 | INFO | hr_assistant.pipeline | User question: Can I work from home every day?
+2026-08-28 01:24:52,127 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:52,622 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:52,628 | INFO | hr_assistant.tools | search_hr_policy called with query: Can I work from home every day?
+2026-08-28 01:24:53,447 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-08-28 01:24:54,069 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:54,074 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but the company policy does not allow working from home every day.
+
+**Key points from the policy**
+
+| Policy Section | What it says |
+|----------------|--------------|
+| **Work‑From‑Home (WFH) Policy** | • Employees may work from home **up to 2 days per week**. <br>• Any additional days require **written approval from the department head**. <br>• When working from home, you must be reachable during core hours (10 AM – 4 PM). |
+
+So, unless you obtain special written approval from your department head, you can only work from home a maximum of two days each week. If you’re interested in a more permanent remote arrangement, you’ll need to discuss it with your manager and submit a formal request for approval.
+2026-08-28 01:24:54,364 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:24:54,376 | INFO | __main__ | === CLI run finished ===

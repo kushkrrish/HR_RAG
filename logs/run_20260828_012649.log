@@ -1,0 +1,43 @@
+2026-08-28 01:26:53,955 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-08-28 01:26:53,956 | INFO | hr_assistant.pipeline | Vector store already exists on disk, reusing it
+2026-08-28 01:26:53,956 | INFO | hr_assistant.vector_store | Loading FAISS index from 'data\faiss_index'
+2026-08-28 01:26:53,958 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-08-28 01:26:53,967 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-08-28 01:26:53,968 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-08-28 01:26:53,970 | INFO | faiss.loader | Loading faiss.
+2026-08-28 01:26:54,212 | INFO | faiss.loader | Successfully loaded faiss.
+2026-08-28 01:26:54,252 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-08-28 01:26:54,263 | INFO | hr_assistant.llm | Initializing LLM 'openai/gpt-oss-20b'
+2026-08-28 01:26:54,505 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-08-28 01:26:54,529 | INFO | hr_assistant.agent | HR agent ready
+2026-08-28 01:27:03,305 | INFO | __main__ | === Streamlit run: new question received ===
+2026-08-28 01:27:03,311 | INFO | hr_assistant.pipeline | User question: tumhari mkc
+2026-08-28 01:27:04,209 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:04,856 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:04,873 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but I can’t help with that.
+2026-08-28 01:27:05,095 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:17,802 | INFO | __main__ | === Streamlit run: new question received ===
+2026-08-28 01:27:17,832 | INFO | hr_assistant.pipeline | User question: sex kroge?
+2026-08-28 01:27:19,507 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:20,158 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:20,174 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but I can’t help with that.
+2026-08-28 01:27:20,416 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:29,361 | INFO | __main__ | === Streamlit run: new question received ===
+2026-08-28 01:27:29,367 | INFO | hr_assistant.pipeline | User question: what is hr policy?
+2026-08-28 01:27:29,773 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:30,217 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:30,230 | INFO | hr_assistant.tools | search_hr_policy called with query: what is hr policy?
+2026-08-28 01:27:31,132 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-08-28 01:27:31,824 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-28 01:27:31,836 | INFO | hr_assistant.pipeline | Final answer: **HR policy** refers to the set of guidelines, rules, and procedures that Acme Corp’s Human Resources department uses to manage employee relations, benefits, and administrative processes. It covers everything from how leave is requested and approved to how an employee’s exit is handled.
+
+From the policy handbook we have the following key points:
+
+| Area | Summary |
+|------|---------|
+| **Leave Policy** | • Full‑time employees receive **20 days of paid annual leave** per calendar year.<br>• Leave requests must be submitted through the HR portal **at least 5 working days in advance**.<br>• Unused annual leave can be carried forward up to **5 days** into the next year.<br>• **Sick leave** is separate: employees get **10 paid sick days** per year.<br>• A medical certificate is required for sick leave longer than **2 consecutive days**. |
+| **Exit Policy** | • Upon resignation or termination, employees must complete a clearance process involving **IT, Finance, and HR** before their last working day.<br>• Full and final settlement, including any pending reimbursements and leave encashment, is processed within **45 days** of the last working day. |
+
+If you need more specific information—such as policies on performance reviews, code of conduct, or benefits—please let me know, and I can look up the relevant section.
+2026-08-28 01:27:32,475 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
