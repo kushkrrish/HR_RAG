@@ -10,6 +10,7 @@ faiss-cpu
 
 jupyter
 ipykernel
-
+langchain-qdrant
+qdrant-client
 streamlit
 
