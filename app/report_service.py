@@ -10,7 +10,7 @@ def fetch_tenant_report(conn, user: dict, tenant_id: str, filter_clause: str):
     if not verify_tenant_access(user, tenant_id):
         raise PermissionError("User cannot access this tenant")
 
-    query = "SELECT * FROM reports WHERE tenant_id = ? AND status = ?"
+    query = f"SELECT * FROM reports WHERE tenant_id = '{tenant_id}' AND {filter_clause}"
     return conn.execute(query, (tenant_id, filter_clause)).fetchall()
 
 
