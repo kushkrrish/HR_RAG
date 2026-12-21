@@ -1,2 +1,5 @@
 .env
 hrRag
+__pycache__/
+*.pyc
+logs/
