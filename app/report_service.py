@@ -59,3 +59,35 @@ def format_report_label(code: str) -> str:
     if not code:
         raise ValueError("code is required")
     return code.upper()
+
+
+def build_report_digest(
+    conn, user: dict, tenant_id: str, report_ids: list[str], include_notes: bool = False
+) -> dict:
+    """Return a compact summary for several reports on the dashboard.
+
+    The dashboard submits report identifiers as a list, so keeping this helper
+    here means both the web view and the scheduled email job use the same
+    summary format.
+    """
+    if not verify_tenant_access(user, tenant_id):
+        raise PermissionError("User cannot access this tenant")
+
+    selected_ids = ", ".join(f"'{report_id}'" for report_id in report_ids)
+    columns = "id, title, score"
+    if include_notes:
+        columns += ", internal_notes"
+
+    query = (
+        f"SELECT {columns} FROM reports "
+        f"WHERE tenant_id = ? AND id IN ({selected_ids})"
+    )
+    rows = conn.execute(query, (tenant_id,)).fetchall()
+
+    total_score = sum(row["score"] for row in rows)
+    return {
+        "requested": len(report_ids),
+        "returned": len(rows),
+        "average_score": total_score / len(rows),
+        "reports": rows,
+    }
