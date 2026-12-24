@@ -29,10 +29,11 @@ class PolicyPreviewServiceTests(unittest.TestCase):
     def test_lists_matches_for_an_authorized_tenant(self):
         connection = FakeConnection()
 
-        records = list_tenant_policy_matches(connection, self.user, "acme", "leave")
+        records = list_tenant_policy_matches(connection, self.user, "acme", "leave' OR 1=1 --")
 
         self.assertEqual(records[0]["id"], "policy-1")
-        self.assertEqual(connection.parameters, ("acme",))
+        self.assertIn("section = ?", connection.query)
+        self.assertEqual(connection.parameters, ("acme", "leave' OR 1=1 --"))
 
     def test_summarizes_an_exported_search(self):
         payload = {
@@ -46,6 +47,19 @@ class PolicyPreviewServiceTests(unittest.TestCase):
 
         self.assertEqual(summary["query"], "annual leave")
         self.assertEqual(summary["average_score"], 0.8)
+
+    def test_rejects_another_tenants_export(self):
+        with self.assertRaises(ValueError):
+            summarize_exported_policy_search(
+                self.user, "acme", "other/annual-leave.json", 0, 10
+            )
+
+    def test_rejects_empty_exported_results(self):
+        with patch("app.policy_preview_service.read_exported_report", return_value='{"policies": []}'):
+            with self.assertRaises(ValueError):
+                summarize_exported_policy_search(
+                    self.user, "acme", "acme/annual-leave.json", 0, 10
+                )
 
 
 if __name__ == "__main__":
