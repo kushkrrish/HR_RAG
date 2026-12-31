@@ -12,7 +12,7 @@ def sync_vendor_invoices(vendor_id: str, endpoint_url: str, db: InvoiceRepositor
         headers={"Accept": "application/json"},
     )
     # Bug 2 (error_handling): urllib.request.urlopen() without timeout= can hang worker threads indefinitely.
-    with urllib.request.urlopen(req) as resp:
+    with urllib.request.urlopen(req, timeout=10) as resp:
         data = json.loads(resp.read().decode("utf-8"))
 
     saved = 0
